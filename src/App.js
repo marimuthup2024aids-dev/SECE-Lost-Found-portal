@@ -1,25 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import LandingPage from './pages/LandingPage';
+import StudentForm from './pages/StudentForm';
+import AdminLogin from './pages/AdminLogin';
+import Dashboard from './pages/Dashboard';
+import AdminPanel from './pages/AdminPanel';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+  const [page, setPage] = useState('landing');
+  const [student, setStudent] = useState(null);
+
+  const handleStudentSubmit = (data) => {
+    setStudent(data);
+    setPage('dashboard');
+  };
+
+  if (page === 'landing') return <LandingPage onEnter={() => setPage('studentForm')} />;
+  if (page === 'studentForm') return <StudentForm onSubmit={handleStudentSubmit} onAdmin={() => setPage('adminLogin')} />;
+  if (page === 'adminLogin') return <AdminLogin onSuccess={() => setPage('adminPanel')} onBack={() => setPage('studentForm')} />;
+  if (page === 'adminPanel') return <AdminPanel onLogout={() => setPage('landing')} />;
+  if (page === 'dashboard') return <Dashboard student={student} onLogout={() => setPage('landing')} />;
 }
-
-export default App;
